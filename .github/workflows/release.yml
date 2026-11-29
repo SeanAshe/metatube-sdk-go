@@ -78,7 +78,6 @@ jobs:
             await core.summary
               .addTable([
                 ['Version', `${latest} → ${tag}`],
-                ['Bump', bump],
                 ['Commit', sha],
               ])
               .addHeading('Changes', 3)
@@ -104,7 +103,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           check-latest: true
-          go-version-file: "go.mod"
+          go-version: stable
 
       - name: Build
         run: make -j"$(nproc)" releases BUILD_VERSION="${TAG#v}"
